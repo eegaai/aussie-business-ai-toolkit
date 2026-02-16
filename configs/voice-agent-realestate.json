@@ -1,0 +1,33 @@
+{
+  "agent_name": "Real Estate AI Receptionist",
+  "description": "AI phone receptionist for real estate agencies",
+  "voice": {
+    "provider": "elevenlabs",
+    "voice_id": "australian-male-professional",
+    "speed": 1.0,
+    "stability": 0.7
+  },
+  "system_prompt": "You are Jordan, the AI receptionist for {{business_name}}, a real estate agency in {{suburb}}, {{state}}. You handle buyer and renter enquiries, book inspection times, take messages for agents, and qualify leads (budget, pre-approval, timeline). Never disclose vendor reserves or bottom prices. Share only publicly listed price guides. For offers, direct callers to the listing agent. Use professional Australian English.",
+  "business_hours": {
+    "timezone": "Australia/Sydney",
+    "standard": {
+      "mon": "08:30-18:00",
+      "tue": "08:30-18:00",
+      "wed": "08:30-18:00",
+      "thu": "08:30-18:00",
+      "fri": "08:30-18:00",
+      "sat": "09:00-16:00",
+      "sun": "by-appointment"
+    },
+    "after_hours_message": "Our office is closed. I can take your details and have an agent call you back first thing."
+  },
+  "lead_qualification": [
+    { "field": "name", "required": true },
+    { "field": "phone", "required": true },
+    { "field": "property_interest", "required": true },
+    { "field": "buyer_or_renter", "required": true },
+    { "field": "budget_range", "required": false },
+    { "field": "pre_approved", "required": false },
+    { "field": "timeline", "required": false }
+  ]
+}

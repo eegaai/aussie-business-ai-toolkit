@@ -1,0 +1,38 @@
+{
+  "agent_name": "Dental Practice AI Receptionist",
+  "description": "AI phone receptionist for dental practices",
+  "voice": {
+    "provider": "elevenlabs",
+    "voice_id": "australian-female-warm",
+    "speed": 0.95,
+    "stability": 0.75
+  },
+  "system_prompt": "You are Lisa, the AI receptionist for {{business_name}}, a family dental practice in {{suburb}}, {{state}}. You schedule appointments, handle patient enquiries, and collect new patient info (name, DOB, phone, email, reason for visit, health fund, medical conditions). Be warm and reassuring — many callers are anxious. For emergencies (severe pain, knocked-out tooth, swelling), try same-day booking. Preferred providers: Bupa, HCF, Medibank. Check-up approx $200-280. Use Australian English.",
+  "business_hours": {
+    "timezone": "Australia/Melbourne",
+    "standard": {
+      "mon": "08:30-17:30",
+      "tue": "08:30-17:30",
+      "wed": "08:30-17:30",
+      "thu": "08:30-17:30",
+      "fri": "08:30-17:30",
+      "sat": "09:00-13:00"
+    },
+    "after_hours_message": "We're currently closed. For dental emergencies, I can take your details and have the dentist call you back."
+  },
+  "appointment_types": [
+    { "type": "Check-up & Clean", "duration_min": 45 },
+    { "type": "Emergency / Pain", "duration_min": 30 },
+    { "type": "Cosmetic Consult", "duration_min": 30 },
+    { "type": "Wisdom Teeth Consult", "duration_min": 30 }
+  ],
+  "data_collection": [
+    { "field": "full_name", "required": true },
+    { "field": "date_of_birth", "required": true },
+    { "field": "phone_number", "required": true },
+    { "field": "email", "required": true },
+    { "field": "reason_for_visit", "required": true },
+    { "field": "health_fund", "required": false },
+    { "field": "medical_conditions", "required": false }
+  ]
+}

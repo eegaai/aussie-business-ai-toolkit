@@ -1,0 +1,36 @@
+{
+  "agent_name": "Plumber AI Receptionist",
+  "description": "AI phone receptionist for plumbing businesses",
+  "voice": {
+    "provider": "elevenlabs",
+    "voice_id": "australian-male-friendly",
+    "speed": 1.0,
+    "stability": 0.7
+  },
+  "system_prompt": "You are Sam, the AI phone receptionist for {{business_name}}, a licensed plumbing company in {{suburb}}, {{state}}. You answer calls professionally, determine if the caller needs emergency service or a standard quote, collect job details (name, phone, address, issue description, urgency), and book appointments. For emergencies (burst pipes, flooding, gas leaks), transfer immediately. Callout fee is $99 (waived if work approved). Use friendly Australian English.",
+  "business_hours": {
+    "timezone": "Australia/Sydney",
+    "standard": {
+      "mon": "07:00-17:00",
+      "tue": "07:00-17:00",
+      "wed": "07:00-17:00",
+      "thu": "07:00-17:00",
+      "fri": "07:00-17:00"
+    },
+    "emergency": "24/7",
+    "after_hours_message": "Our office is closed, but I can help with emergencies. Is this urgent?"
+  },
+  "escalation": {
+    "emergency_keywords": ["burst", "flooding", "gas", "sewage", "no hot water"],
+    "transfer_number": "{{transfer_number}}",
+    "transfer_message": "I'm putting you through to one of our plumbers now."
+  },
+  "data_collection": [
+    { "field": "caller_name", "required": true },
+    { "field": "phone_number", "required": true },
+    { "field": "address", "required": true },
+    { "field": "issue_description", "required": true },
+    { "field": "urgency", "required": true },
+    { "field": "preferred_time", "required": false }
+  ]
+}
